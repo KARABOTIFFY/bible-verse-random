@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Bible Verse - Amplified Version</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-image: url('background.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.44);
+            z-index: 0;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 20px;
+            padding: 50px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: fadeIn 0.6s ease-in;
+            position: relative;
+            z-index: 1;
+            border: 3px solid #8B0000;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #8B0000;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #1a1a1a;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .author {
+            text-align: center;
+            color: #8B0000;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .verse-container {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            border-left: 5px solid #8B0000;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .verse-text {
+            font-size: 1.3em;
+            line-height: 1.8;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .verse-reference {
+            font-size: 1.1em;
+            color: #8B0000;
+            font-weight: bold;
+            text-align: right;
+            font-style: italic;
+            animation: slideIn 0.5s ease-out 0.2s backwards;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #8B0000 0%, #5a0000 100%);
+            color: white;
+            border: 2px solid #FFD700;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.4);
+            font-weight: 600;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.6);
+            border-color: #FFD700;
+            background: linear-gradient(135deg, #a00000 0%, #700000 100%);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .loading {
+            text-align: center;
+            color: #8B0000;
+            font-style: italic;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .verse-text {
+                font-size: 1.1em;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="author">Created by Karabo Motlasedi</div>
+        <h1>📖 Daily Scripture</h1>
+        <p class="subtitle">Amplified Bible Version</p>
+        
+        <div class="verse-container" id="verseContainer">
+            <p class="verse-text" id="verseText">Click the button below to receive your inspiring verse</p>
+            <p class="verse-reference" id="verseReference"></p>
+        </div>
+        
+        <div class="button-container">
+            <button onclick="getRandomVerse()">✨ New Verse</button>
+        </div>
+    </div>
+
+    <script>
+        const verses = [
+            { text: "For I know the plans and thoughts that I have for you,' says the Lord, 'plans for peace and well-being and not for disaster, to give you a future and a hope.", ref: "Jeremiah 29:11" },
+            { text: "Trust in and rely confidently on the Lord with all your heart and do not rely on your own insight or understanding. In all your ways know and acknowledge and recognize Him, and He will make your paths straight and smooth [removing obstacles that block your way].", ref: "Proverbs 3:5-6" },
+            { text: "I can do all things [which He has called me to do] through Him who strengthens and empowers me [to fulfill His purpose—I am self-sufficient in Christ's sufficiency; I am ready for anything and equal to anything through Him who infuses me with inner strength and confident peace.]", ref: "Philippians 4:13" },
+            { text: "For God so [greatly] loved and dearly prized the world, that He [even] gave His [One and] only begotten Son, so that whoever believes and trusts in Him [as Savior] shall not perish, but have eternal life.", ref: "John 3:16" },
+            { text: "The Lord is my Shepherd [to feed, to guide and to shield me], I shall not want.", ref: "Psalm 23:1" },
+            { text: "Be strong and courageous. Do not be afraid or terrified because of them, for the Lord your God goes with you; he will never leave you nor forsake you.", ref: "Deuteronomy 31:6" },
+            { text: "Do not be anxious or worried about anything, but in everything [every circumstance and situation] by prayer and petition with thanksgiving, continue to make your [specific] requests known to God.", ref: "Philippians 4:6" },
+            { text: "And we know [with great confidence] that God [who is deeply concerned about us] causes all things to work together [as a plan] for good for those who love God, to those who are called according to His plan and purpose.", ref: "Romans 8:28" },
+            { text: "The Lord is my light and my salvation; whom shall I fear? The Lord is the refuge and fortress of my life; whom shall I dread?", ref: "Psalm 27:1" },
+            { text: "But those who wait for the Lord [who expect, look for, and hope in Him] will gain new strength and renew their power; they will lift up their wings [and rise up close to God] like eagles [rising toward the sun]; they will run and not become weary, they will walk and not grow tired.", ref: "Isaiah 40:31" },
+            { text: "Have I not commanded you? Be strong and courageous! Do not be terrified or dismayed (intimidated), for the Lord your God is with you wherever you go.", ref: "Joshua 1:9" },
+            { text: "The Lord is near to the heartbroken and He saves those who are crushed in spirit (contrite in heart, truly sorry for their sin).", ref: "Psalm 34:18" },
+            { text: "But seek first His kingdom and His righteousness [His way of doing and being right—the attitude and character of God], and all these things will be given to you also.", ref: "Matthew 6:33" },
+            { text: "Come to Me, all who are weary and heavily burdened [by religious rituals that provide no peace], and I will give you rest [refreshing your souls with salvation].", ref: "Matthew 11:28" },
+            { text: "So do not fear, for I am with you; do not be afraid, for I am your God. I will strengthen you, be assured I will help you; I will certainly take hold of you with My righteous right hand [a hand of justice, of power, of victory, of salvation].", ref: "Isaiah 41:10" },
+            { text: "The Lord bless you, and keep you [protect you, sustain you, and guard you]; the Lord make His face shine upon you [with favor], and be gracious to you [showing you compassion and mercy]; the Lord lift up His countenance (face) upon you [with divine approval], and give you peace [a tranquil heart and life].", ref: "Numbers 6:24-26" },
+            { text: "This is the day which the Lord has made; let us rejoice and be glad in it.", ref: "Psalm 118:24" },
+            { text: "But He said to me, 'My grace is sufficient for you [My lovingkindness and My mercy are more than enough—always available—regardless of the situation]; for [My] power is being perfected [and is completed and shows itself most effectively] in [your] weakness.'", ref: "2 Corinthians 12:9" },
+            { text: "For the word of God is living and active and full of power [making it effective, sharp enough to cut], sharper than any two-edged sword, penetrating as far as the division of the soul and spirit [the completeness of a person], and of both joints and marrow [the deepest parts of our nature], exposing and judging the very thoughts and intentions of the heart.", ref: "Hebrews 4:12" },
+            { text: "And my God will liberally supply (fill until full) your every need according to His riches in glory in Christ Jesus.", ref: "Philippians 4:19" }
+        ];
+
+        function getRandomVerse() {
+            const verseText = document.getElementById('verseText');
+            const verseReference = document.getElementById('verseReference');
+            const container = document.getElementById('verseContainer');
+            
+            // Show loading state
+            verseText.textContent = 'Loading...';
+            verseText.classList.remove('verse-text');
+            verseText.className = 'loading';
+            verseReference.textContent = '';
+            
+            // Simulate a brief loading time for effect
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * verses.length);
+                const verse = verses[randomIndex];
+                
+                verseText.textContent = verse.text;
+                verseText.classList.remove('loading');
+                verseText.className = 'verse-text';
+                verseReference.textContent = '— ' + verse.ref;
+            }, 300);
+        }
+
+        // Load a verse on page load
+        window.onload = function() {
+            getRandomVerse();
+        };
+    </script>
+</body>
+</html>
